@@ -14,7 +14,7 @@ class Config:
         "SECRET_KEY",
         "dev-secret-key-change-before-production"
     )
-
+    MAIL_ENABLED = os.getenv("MAIL_ENABLED", "true").lower() == "true"
     # TiDB Cloud MySQL connection
     DB_USER = os.getenv("DB_USER", "")
     DB_PASSWORD = os.getenv("DB_PASSWORD", "")

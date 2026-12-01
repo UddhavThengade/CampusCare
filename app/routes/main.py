@@ -59,7 +59,47 @@ def inject_unread_notification_count():
 # EMAIL NOTIFICATION HELPER
 # ==========================================
 
+# def send_campuscare_email(recipient, subject, body):
+
+#     try:
+#         sender = (
+#             current_app.config.get("MAIL_DEFAULT_SENDER")
+#             or current_app.config.get("MAIL_USERNAME")
+#         )
+
+#         if not recipient or not sender:
+#             current_app.logger.warning(
+#                 "Email not sent: recipient or sender is missing."
+#             )
+#             return False
+
+#         msg = Message(
+#             subject=subject,
+#             sender=sender,
+#             recipients=[recipient],
+#             body=body
+#         )
+
+#         mail.send(msg)
+
+#         current_app.logger.info(
+#             "Email sent successfully to %s", recipient
+#         )
+
+#         return True
+
+#     except Exception:
+#         current_app.logger.exception(
+#             "CampusCare email sending failed."
+#         )
+#         return False
 def send_campuscare_email(recipient, subject, body):
+
+    if not current_app.config.get("MAIL_ENABLED", True):
+        current_app.logger.info(
+            "Email skipped because MAIL_ENABLED is disabled."
+        )
+        return False
 
     try:
         sender = (
@@ -93,7 +133,6 @@ def send_campuscare_email(recipient, subject, body):
             "CampusCare email sending failed."
         )
         return False
-
 
 # ==========================================
 # CREATE STUDENT IN-APP NOTIFICATION
