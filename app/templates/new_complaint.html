@@ -1,0 +1,564 @@
+
+{% extends "base.html" %}
+
+{% block title %}Submit Complaint | CampusCare{% endblock %}
+
+{% block extra_css %}
+<style>
+    .complaint-page {
+        padding: 40px 15px 55px;
+        background: #f8fafc;
+        min-height: 75vh;
+    }
+
+    .complaint-wrapper {
+        max-width: 850px;
+        margin: auto;
+    }
+
+    .complaint-heading {
+        text-align: center;
+        margin-bottom: 28px;
+    }
+
+    .complaint-heading h2 {
+        color: #172554;
+        font-weight: 750;
+        margin-bottom: 8px;
+    }
+
+    .complaint-heading p {
+        color: #64748b;
+        margin: 0;
+    }
+
+    .complaint-form-card {
+        background: #ffffff;
+        padding: 32px;
+        border-radius: 18px;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+    }
+
+    .form-section-title {
+        color: #172554;
+        font-weight: 700;
+        font-size: 17px;
+        margin-bottom: 22px;
+    }
+
+    .form-label {
+        color: #334155;
+        font-weight: 650;
+        margin-bottom: 8px;
+    }
+
+    .form-control,
+    .form-select {
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        padding: 12px 14px;
+        color: #334155;
+        background-color: #ffffff;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    textarea.form-control {
+        resize: vertical;
+        min-height: 140px;
+    }
+
+    .form-hint {
+        color: #94a3b8;
+        font-size: 12px;
+        margin-top: 6px;
+    }
+
+    .submit-btn {
+        background: linear-gradient(135deg, #2563eb, #1d4ed8);
+        border: none;
+        border-radius: 10px;
+        padding: 13px;
+        font-weight: 650;
+        color: white;
+        transition: 0.2s ease;
+    }
+
+    .submit-btn:hover {
+        background: linear-gradient(135deg, #1d4ed8, #1e40af);
+        transform: translateY(-1px);
+        color: white;
+    }
+
+    .back-btn {
+        border-radius: 10px;
+        padding: 12px;
+        font-weight: 600;
+    }
+
+    .info-panel {
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+        border-radius: 12px;
+        padding: 17px;
+        margin-bottom: 24px;
+    }
+
+    .info-panel h6 {
+        color: #1e40af;
+        font-weight: 700;
+        margin-bottom: 7px;
+    }
+
+    .info-panel p {
+        color: #475569;
+        font-size: 13px;
+        margin-bottom: 0;
+        line-height: 1.6;
+    }
+
+    .required-star {
+        color: #dc2626;
+    }
+
+    /* IMAGE UPLOAD */
+
+    .image-upload-box {
+        border: 2px dashed #93c5fd;
+        background: #f8fbff;
+        border-radius: 14px;
+        padding: 28px 18px;
+        text-align: center;
+        transition: 0.2s ease;
+    }
+
+    .image-upload-box:hover {
+        border-color: #2563eb;
+        background: #eff6ff;
+    }
+
+    .upload-icon {
+        font-size: 38px;
+        color: #2563eb;
+        margin-bottom: 10px;
+    }
+
+    .upload-title {
+        color: #1e293b;
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
+
+    .upload-description {
+        color: #64748b;
+        font-size: 13px;
+        margin-bottom: 15px;
+    }
+
+    .upload-label {
+        display: inline-block;
+        padding: 9px 20px;
+        border-radius: 8px;
+        background: #2563eb;
+        color: white;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 13px;
+    }
+
+    .upload-label:hover {
+        background: #1d4ed8;
+    }
+
+    #imagePreviewContainer {
+        display: none;
+        margin-top: 18px;
+        text-align: center;
+    }
+
+    #imagePreview {
+        max-width: 100%;
+        max-height: 260px;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+        object-fit: contain;
+    }
+
+    .selected-file-name {
+        color: #475569;
+        font-size: 13px;
+        margin-top: 9px;
+        word-break: break-word;
+    }
+
+    .remove-image-btn {
+        border: none;
+        background: transparent;
+        color: #dc2626;
+        font-size: 13px;
+        font-weight: 600;
+        margin-top: 8px;
+        cursor: pointer;
+    }
+
+    .upload-error {
+        display: none;
+        color: #dc2626;
+        font-size: 13px;
+        margin-top: 10px;
+    }
+
+    @media (max-width: 576px) {
+        .complaint-form-card {
+            padding: 22px 17px;
+        }
+
+        .complaint-page {
+            padding-top: 25px;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="complaint-page">
+
+    <div class="complaint-wrapper">
+
+        <!-- PAGE HEADING -->
+        <div class="complaint-heading">
+
+            <div class="mb-3">
+                <i class="bi bi-chat-square-text-fill"
+                   style="font-size: 42px; color: #2563eb;"></i>
+            </div>
+
+            <h2>Submit Campus Complaint</h2>
+
+            <p>
+                Tell us about the issue. Our administration team
+                will review your complaint.
+            </p>
+
+        </div>
+
+
+        <!-- FORM CARD -->
+        <div class="complaint-form-card">
+
+            <!-- INFORMATION PANEL -->
+            <div class="info-panel">
+
+                <h6>
+                    <i class="bi bi-info-circle-fill me-2"></i>
+                    Before submitting
+                </h6>
+
+                <p>
+                    Please provide an accurate title, select the
+                    appropriate category, and describe the issue
+                    clearly so the administration can understand it.
+                    You can also attach an image as supporting evidence.
+                </p>
+
+            </div>
+
+
+            <h5 class="form-section-title">
+                <i class="bi bi-pencil-square me-2"></i>
+                Complaint Information
+            </h5>
+
+
+            <form method="POST" enctype="multipart/form-data">
+
+                <!-- COMPLAINT TITLE -->
+                <div class="mb-4">
+
+                    <label class="form-label">
+                        Complaint Title
+                        <span class="required-star">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        name="title"
+                        class="form-control"
+                        placeholder="Enter a short title for your complaint"
+                        maxlength="150"
+                        required
+                    >
+
+                    <div class="form-hint">
+                        Example: Classroom fan is not working.
+                    </div>
+
+                </div>
+
+
+                <!-- CATEGORY -->
+                <div class="mb-4">
+
+                    <label class="form-label">
+                        Complaint Category
+                        <span class="required-star">*</span>
+                    </label>
+
+                    <select name="category"
+                            class="form-select"
+                            required>
+
+                        <option value="">Select Complaint Category</option>
+
+                        <option value="Electrical">⚡ Electrical</option>
+                        <option value="Water Supply">💧 Water Supply</option>
+                        <option value="Cleanliness">🧹 Cleanliness</option>
+                        <option value="Classroom">🏫 Classroom</option>
+                        <option value="Computer Lab">💻 Computer Lab</option>
+                        <option value="Library">📚 Library</option>
+                        <option value="Other">📌 Other</option>
+
+                    </select>
+
+                    <div class="form-hint">
+                        Select the category that best describes your issue.
+                    </div>
+
+                </div>
+
+
+                <!-- DESCRIPTION -->
+                <div class="mb-4">
+
+                    <label class="form-label">
+                        Complaint Description
+                        <span class="required-star">*</span>
+                    </label>
+
+                    <textarea
+                        name="description"
+                        id="complaintDescription"
+                        class="form-control"
+                        rows="5"
+                        maxlength="2000"
+                        placeholder="Describe your complaint in detail..."
+                        required
+                    ></textarea>
+
+                    <div class="d-flex justify-content-between">
+                        <div class="form-hint">
+                            Include important details about the issue.
+                        </div>
+
+                        <div class="form-hint">
+                            <span id="charCount">0</span>/2000
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- COMPLAINT IMAGE UPLOAD -->
+                <div class="mb-4">
+
+                    <label class="form-label">
+                        <i class="bi bi-image me-1"></i>
+                        Attach Complaint Image
+                        <span class="text-muted fw-normal">(Optional)</span>
+                    </label>
+
+                    <div class="image-upload-box">
+
+                        <div class="upload-icon">
+                            <i class="bi bi-cloud-arrow-up-fill"></i>
+                        </div>
+
+                        <div class="upload-title">
+                            Upload supporting image
+                        </div>
+
+                        <div class="upload-description">
+                            Select a photo showing the complaint or issue.
+                        </div>
+
+                        <label for="complaintImage" class="upload-label">
+                            <i class="bi bi-folder2-open me-1"></i>
+                            Choose Image
+                        </label>
+
+                        <input
+                            type="file"
+                            name="image"
+                            id="complaintImage"
+                            accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+                            hidden
+                        >
+
+                        <div class="form-hint mt-3">
+                            Supported formats: JPG, JPEG, PNG
+                            <br>
+                            Maximum file size: 5 MB
+                        </div>
+
+                        <div id="imagePreviewContainer">
+
+                            <img
+                                id="imagePreview"
+                                src=""
+                                alt="Complaint image preview"
+                            >
+
+                            <div
+                                class="selected-file-name"
+                                id="selectedFileName">
+                            </div>
+
+                            <button
+                                type="button"
+                                class="remove-image-btn"
+                                id="removeImage">
+                                <i class="bi bi-trash me-1"></i>
+                                Remove Image
+                            </button>
+
+                        </div>
+
+                        <div class="upload-error" id="imageError"></div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BUTTONS -->
+                <div class="d-grid gap-2">
+
+                    <button type="submit" class="btn submit-btn">
+                        <i class="bi bi-send-fill me-2"></i>
+                        Submit Complaint
+                    </button>
+
+                    <a href="{{ url_for('main.dashboard') }}"
+                       class="btn btn-outline-secondary back-btn">
+
+                        <i class="bi bi-arrow-left me-2"></i>
+                        Back to Dashboard
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+    // Description character counter
+
+    const description = document.getElementById("complaintDescription");
+    const charCount = document.getElementById("charCount");
+
+    description.addEventListener("input", function () {
+        charCount.textContent = this.value.length;
+    });
+
+
+    // Complaint image preview and validation
+
+    const imageInput = document.getElementById("complaintImage");
+    const imagePreview = document.getElementById("imagePreview");
+    const previewContainer = document.getElementById("imagePreviewContainer");
+    const fileNameDisplay = document.getElementById("selectedFileName");
+    const imageError = document.getElementById("imageError");
+    const removeImageButton = document.getElementById("removeImage");
+
+    const maxImageSize = 5 * 1024 * 1024;
+
+    let previewUrl = null;
+
+    function clearImagePreview() {
+
+        if (previewUrl) {
+            URL.revokeObjectURL(previewUrl);
+            previewUrl = null;
+        }
+
+        imagePreview.src = "";
+        imageInput.value = "";
+        previewContainer.style.display = "none";
+        fileNameDisplay.textContent = "";
+    }
+
+    imageInput.addEventListener("change", function () {
+
+        imageError.style.display = "none";
+        imageError.textContent = "";
+
+        const file = this.files[0];
+
+        if (!file) {
+            return;
+        }
+
+        const allowedTypes = ["image/jpeg", "image/png"];
+        const extension = file.name.split(".").pop().toLowerCase();
+
+        if (
+            !allowedTypes.includes(file.type) ||
+            !["jpg", "jpeg", "png"].includes(extension)
+        ) {
+            imageError.textContent =
+                "Please select a valid JPG, JPEG or PNG image.";
+
+            imageError.style.display = "block";
+            clearImagePreview();
+            return;
+        }
+
+        if (file.size > maxImageSize) {
+
+            imageError.textContent =
+                "Image size must not exceed 5 MB.";
+
+            imageError.style.display = "block";
+            clearImagePreview();
+            return;
+        }
+
+        if (previewUrl) {
+            URL.revokeObjectURL(previewUrl);
+        }
+
+        previewUrl = URL.createObjectURL(file);
+
+        imagePreview.src = previewUrl;
+        fileNameDisplay.textContent = file.name;
+        previewContainer.style.display = "block";
+    });
+
+
+    // Remove selected image
+
+    removeImageButton.addEventListener("click", function () {
+
+        clearImagePreview();
+
+        imageError.style.display = "none";
+        imageError.textContent = "";
+    });
+
+</script>
+
+{% endblock %}

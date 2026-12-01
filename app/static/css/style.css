@@ -1,0 +1,184 @@
+
+/* ========================================
+   CAMPUSCARE - GLOBAL STYLES
+======================================== */
+
+:root {
+    --primary-color: #172554;
+    --secondary-color: #2563eb;
+    --background-color: #f8fafc;
+    --text-color: #334155;
+    --muted-color: #64748b;
+    --border-color: #e2e8f0;
+}
+
+body {
+    background: var(--background-color);
+    font-family: 'Inter', Arial, sans-serif;
+    color: var(--text-color);
+    margin: 0;
+    min-height: 100vh;
+}
+
+/* ========================================
+   BUTTONS
+======================================== */
+
+.btn-primary {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+}
+
+.btn-primary:hover {
+    background-color: #1d4ed8;
+    border-color: #1d4ed8;
+}
+
+/* ========================================
+   FORM CONTAINER
+======================================== */
+
+.form-container {
+    max-width: 450px;
+    margin: 40px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.form-container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+/* ========================================
+   FORM INPUTS
+======================================== */
+
+.form-control,
+.form-select {
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* ========================================
+   CARDS
+======================================== */
+
+.card {
+    border-radius: 14px;
+}
+
+.card-header {
+    font-weight: 600;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 576px) {
+    .form-container {
+        margin: 20px 12px;
+        padding: 22px;
+    }
+}
+.download-pdf-btn {
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 11px 18px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-block;
+    transition: 0.2s;
+}
+
+.download-pdf-btn:hover {
+    background: #172554;
+    color: white;
+}
+
+/* COMPLAINT IMAGE SECTION */
+
+.complaint-image-section {
+    margin-top: 30px;
+}
+
+.complaint-image-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 13px;
+    padding: 22px;
+}
+
+.complaint-image {
+    display: block;
+    max-width: 100%;
+    max-height: 420px;
+    object-fit: contain;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    background: white;
+    margin: auto;
+}
+
+.image-action {
+    text-align: center;
+    margin-top: 16px;
+}
+
+.image-action a {
+    display: inline-block;
+    padding: 10px 18px;
+    background: #2563eb;
+    color: white;
+    text-decoration: none;
+    border-radius: 9px;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.image-action a:hover {
+    background: #1d4ed8;
+    color: white;
+}
+
+.no-image-message {
+    text-align: center;
+    color: #64748b;
+    padding: 25px;
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 12px;
+}
+.action-purple:hover {
+    background: #7c3aed;
+    color: white;
+}
+/* NOTICE CARD */
+
+.icon-orange {
+    background: #fff7ed;
+    color: #ea580c;
+}
+
+.action-orange {
+    background: #fff7ed;
+    color: #ea580c;
+}
+
+.action-orange:hover {
+    background: #ea580c;
+    color: white;
+}

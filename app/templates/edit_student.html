@@ -1,0 +1,236 @@
+
+{% extends "base.html" %}
+
+{% block title %}Edit Student | CampusCare{% endblock %}
+
+{% block extra_css %}
+<style>
+    .edit-page {
+        max-width: 1100px;
+        margin: auto;
+        padding: 45px 18px 60px;
+    }
+
+    .edit-card {
+        max-width: 650px;
+        margin: auto;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 10px 35px rgba(15, 23, 42, 0.08);
+    }
+
+    .edit-header {
+        background: linear-gradient(135deg, #172554, #2563eb);
+        color: white;
+        padding: 27px 30px;
+    }
+
+    .edit-header h3 {
+        font-weight: 800;
+        margin-bottom: 7px;
+    }
+
+    .edit-header p {
+        color: #dbeafe;
+        font-size: 14px;
+        margin-bottom: 0;
+    }
+
+    .edit-body {
+        padding: 30px;
+    }
+
+    .edit-body .form-label {
+        color: #172554;
+        font-weight: 700;
+        font-size: 14px;
+        margin-bottom: 8px;
+    }
+
+    .edit-body .form-control {
+        padding: 12px 14px;
+        border-radius: 9px;
+        border: 1px solid #cbd5e1;
+    }
+
+    .edit-body .form-control:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    .edit-body .form-control[readonly] {
+        background: #f1f5f9;
+        color: #64748b;
+    }
+
+    .field-note {
+        color: #94a3b8;
+        font-size: 12px;
+        margin-top: 6px;
+    }
+
+    .edit-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 28px;
+    }
+
+    .edit-actions .btn {
+        padding: 11px 22px;
+        font-weight: 650;
+        border-radius: 9px;
+    }
+
+    @media (max-width: 576px) {
+        .edit-page {
+            padding: 25px 12px 40px;
+        }
+
+        .edit-body {
+            padding: 22px 18px;
+        }
+
+        .edit-header {
+            padding: 23px 20px;
+        }
+
+        .edit-actions .btn {
+            width: 100%;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="edit-page">
+
+    <div class="edit-card">
+
+        <!-- HEADER -->
+        <div class="edit-header">
+
+            <div class="d-flex align-items-center gap-3">
+
+                <div>
+                    <i class="bi bi-person-gear"
+                       style="font-size: 38px;"></i>
+                </div>
+
+                <div>
+                    <h3>Edit Student Details</h3>
+
+                    <p>
+                        Update student account information.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- FORM -->
+        <div class="edit-body">
+
+            <form method="POST">
+
+                <!-- STUDENT ID -->
+                <div class="mb-4">
+
+                    <label class="form-label">
+                        <i class="bi bi-hash me-1"></i>
+                        Student ID
+                    </label>
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        value="{{ student.id }}"
+                        readonly
+                    >
+
+                    <div class="field-note">
+                        Student ID cannot be changed.
+                    </div>
+
+                </div>
+
+
+                <!-- STUDENT NAME -->
+                <div class="mb-4">
+
+                    <label class="form-label">
+                        <i class="bi bi-person-fill me-1"></i>
+                        Student Name
+                    </label>
+
+                    <input
+                        type="text"
+                        name="name"
+                        class="form-control"
+                        value="{{ student.name }}"
+                        placeholder="Enter student name"
+                        maxlength="100"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- EMAIL -->
+                <div class="mb-4">
+
+                    <label class="form-label">
+                        <i class="bi bi-envelope-fill me-1"></i>
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        name="email"
+                        class="form-control"
+                        value="{{ student.email }}"
+                        placeholder="Enter email address"
+                        maxlength="120"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- BUTTONS -->
+                <div class="edit-actions">
+
+                    <button type="submit"
+                            class="btn btn-success">
+
+                        <i class="bi bi-check-circle-fill me-2"></i>
+                        Save Changes
+
+                    </button>
+
+
+                    <a href="{{ url_for('main.admin_students') }}"
+                       class="btn btn-outline-secondary">
+
+                        <i class="bi bi-x-circle me-2"></i>
+                        Cancel
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

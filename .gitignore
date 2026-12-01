@@ -1,0 +1,48 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+venv/
+.venv/
+env/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Instance and local database files
+instance/
+*.db
+*.sqlite
+*.sqlite3
+
+# Uploaded complaint images and user files
+uploads/*
+!uploads/.gitkeep
+
+app/static/uploads/*
+!app/static/uploads/.gitkeep
+
+# IDE settings
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Test and coverage files
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs
+*.log
+
+# Local email testing script
+test_email.py

@@ -1,0 +1,414 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+    {{ 'Admin Login' if login_type == 'admin' else 'Student Login' }} - CampusCare
+{% endblock %}
+
+{% block extra_css %}
+
+<style>
+
+    /* LOGIN PAGE BACKGROUND */
+
+    .login-page {
+        min-height: calc(100vh - 190px);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 45px 15px;
+        background:
+            radial-gradient(circle at 10% 20%, rgba(37, 99, 235, 0.09), transparent 35%),
+            radial-gradient(circle at 90% 80%, rgba(29, 78, 216, 0.10), transparent 35%);
+    }
+
+    /* LOGIN CARD */
+
+    .login-card {
+        width: 100%;
+        max-width: 440px;
+        background: #ffffff;
+        padding: 40px;
+        border-radius: 20px;
+        border: 1px solid #e8edf5;
+        box-shadow: 0 20px 60px rgba(15, 23, 42, 0.10);
+        animation: loginFade 0.5s ease;
+    }
+
+    @keyframes loginFade {
+        from {
+            opacity: 0;
+            transform: translateY(18px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* LOGO */
+
+    .login-logo {
+        width: 65px;
+        height: 65px;
+        background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+        color: white;
+        border-radius: 18px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 32px;
+        margin: 0 auto 20px;
+        box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+    }
+
+    .login-heading {
+        color: #172554;
+        font-size: 26px;
+        font-weight: 800;
+        text-align: center;
+        margin-bottom: 8px;
+        letter-spacing: -0.6px;
+    }
+
+    .login-subheading {
+        color: #64748b;
+        font-size: 13px;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    /* FORM LABELS */
+
+    .login-card .form-label {
+        font-size: 13px;
+        font-weight: 700;
+        color: #334155;
+        margin-bottom: 8px;
+    }
+
+    /* INPUT FIELDS */
+
+    .login-input-group {
+        position: relative;
+    }
+
+    .login-input-group i.input-icon {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #94a3b8;
+        font-size: 17px;
+        z-index: 2;
+    }
+
+    .login-card .form-control {
+        height: 49px;
+        border: 1px solid #dce4ef;
+        border-radius: 10px;
+        padding-left: 43px;
+        font-size: 13px;
+        background: #f8fafc;
+        transition: all 0.25s ease;
+    }
+
+    .login-card .form-control:focus {
+        background: white;
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.10);
+    }
+
+    .password-input {
+        padding-right: 45px !important;
+    }
+
+    .toggle-password {
+        position: absolute;
+        right: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        border: none;
+        background: transparent;
+        color: #64748b;
+        cursor: pointer;
+        z-index: 3;
+    }
+
+    .toggle-password:hover {
+        color: #2563eb;
+    }
+
+    /* FORGOT PASSWORD */
+
+    .forgot-link {
+        color: #2563eb;
+        font-size: 12px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .forgot-link:hover {
+        color: #1e40af;
+        text-decoration: underline;
+    }
+
+    /* LOGIN BUTTON */
+
+    .login-btn {
+        width: 100%;
+        height: 49px;
+        border: none;
+        border-radius: 10px;
+        background: linear-gradient(110deg, #1d4ed8, #2563eb);
+        color: white;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.3px;
+        transition: all 0.25s ease;
+        box-shadow: 0 6px 16px rgba(37, 99, 235, 0.20);
+    }
+
+    .login-btn:hover {
+        background: linear-gradient(110deg, #1e40af, #1d4ed8);
+        transform: translateY(-2px);
+        box-shadow: 0 9px 20px rgba(37, 99, 235, 0.28);
+    }
+
+    /* BOTTOM LINKS */
+
+    .login-footer {
+        border-top: 1px solid #edf0f5;
+        margin-top: 25px;
+        padding-top: 20px;
+        text-align: center;
+        color: #64748b;
+        font-size: 13px;
+    }
+
+    .login-footer a {
+        color: #2563eb;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .login-footer a:hover {
+        text-decoration: underline;
+    }
+
+    .login-security {
+        margin-top: 22px;
+        text-align: center;
+        font-size: 11px;
+        color: #94a3b8;
+    }
+
+    .login-security i {
+        color: #16a34a;
+        margin-right: 4px;
+    }
+
+    @media (max-width: 576px) {
+        .login-page {
+            padding: 30px 15px;
+        }
+
+        .login-card {
+            padding: 28px 22px;
+        }
+
+        .login-heading {
+            font-size: 23px;
+        }
+    }
+
+</style>
+
+{% endblock %}
+
+
+{% block content %}
+
+<div class="login-page">
+
+    <div class="login-card">
+
+        <!-- LOGO -->
+
+        <div class="login-logo">
+            <i class="bi bi-mortarboard-fill"></i>
+        </div>
+
+
+        <!-- HEADING -->
+
+        <h2 class="login-heading">
+            Welcome Back!
+        </h2>
+
+        <p class="login-subheading">
+
+            {{ 'Sign in to your CampusCare Admin account' if login_type == 'admin'
+               else 'Sign in to access your CampusCare student account' }}
+
+        </p>
+
+
+        <!-- LOGIN FORM -->
+
+        <form method="POST"
+              action="{{ url_for('auth.admin_login') if login_type == 'admin' else url_for('auth.login') }}">
+
+            <!-- EMAIL -->
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Email Address
+                </label>
+
+                <div class="login-input-group">
+
+                    <i class="bi bi-envelope input-icon"></i>
+
+                    <input
+                        type="email"
+                        name="email"
+                        class="form-control"
+                        placeholder="Enter your email address"
+                        autocomplete="username"
+                        required>
+
+                </div>
+
+            </div>
+
+
+            <!-- PASSWORD -->
+
+            <div class="mb-2">
+
+                <label class="form-label">
+                    Password
+                </label>
+
+                <div class="login-input-group">
+
+                    <i class="bi bi-lock input-icon"></i>
+
+                    <input
+                        type="password"
+                        name="password"
+                        id="loginPassword"
+                        class="form-control password-input"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required>
+
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        onclick="togglePassword()"
+                        aria-label="Show password">
+
+                        <i class="bi bi-eye" id="passwordIcon"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- FORGOT PASSWORD -->
+
+            <div class="text-end mb-4">
+
+                <a href="{{ url_for('auth.forgot_password') }}"
+                   class="forgot-link">
+
+                    Forgot Password?
+
+                </a>
+
+            </div>
+
+
+            <!-- LOGIN BUTTON -->
+
+            <button type="submit" class="login-btn">
+
+                <i class="bi bi-box-arrow-in-right me-2"></i>
+                Sign In
+
+            </button>
+
+        </form>
+
+
+        <!-- BOTTOM LINKS -->
+
+        <div class="login-footer">
+
+            {% if login_type != 'admin' %}
+
+                New to CampusCare?
+
+                <a href="{{ url_for('auth.register') }}">
+                    Create an Account
+                </a>
+
+            {% else %}
+
+                <a href="{{ url_for('auth.login') }}">
+                    <i class="bi bi-arrow-left me-1"></i>
+                    Back to Student Login
+                </a>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- SECURITY -->
+
+        <div class="login-security">
+
+            <i class="bi bi-shield-lock-fill"></i>
+            Your account information is securely protected.
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- SHOW / HIDE PASSWORD -->
+
+<script>
+
+    function togglePassword() {
+
+        const password = document.getElementById("loginPassword");
+        const icon = document.getElementById("passwordIcon");
+
+        if (password.type === "password") {
+
+            password.type = "text";
+            icon.classList.remove("bi-eye");
+            icon.classList.add("bi-eye-slash");
+
+        } else {
+
+            password.type = "password";
+            icon.classList.remove("bi-eye-slash");
+            icon.classList.add("bi-eye");
+
+        }
+
+    }
+
+</script>
+
+{% endblock %}

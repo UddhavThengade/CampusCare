@@ -1,0 +1,749 @@
+
+{% extends "base.html" %}
+
+{% block title %}CampusCare | Smart Campus Management{% endblock %}
+
+{% block extra_css %}
+<style>
+    .home-page {
+        background: #f8fafc;
+        color: #334155;
+        overflow: hidden;
+    }
+
+    .home-page * {
+        box-sizing: border-box;
+    }
+
+    /* HERO */
+    .hero-section {
+        padding: 85px 0 90px;
+        background:
+            radial-gradient(circle at 85% 15%, rgba(59,130,246,.13), transparent 30%),
+            linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+    }
+
+    .hero-content {
+        max-width: 570px;
+    }
+
+    .hero-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 9px 15px;
+        border-radius: 30px;
+        background: #dbeafe;
+        color: #1d4ed8;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 22px;
+    }
+
+    .hero-section h1 {
+        font-size: clamp(38px, 5vw, 58px);
+        line-height: 1.15;
+        font-weight: 800;
+        letter-spacing: -1.8px;
+        color: #172554;
+        margin-bottom: 20px;
+    }
+
+    .hero-section h1 span {
+        color: #2563eb;
+    }
+
+    .hero-description {
+        color: #64748b;
+        font-size: 16px;
+        line-height: 1.9;
+        margin-bottom: 28px;
+    }
+
+    .primary-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 25px;
+        border-radius: 10px;
+        background: #2563eb;
+        color: white;
+        font-weight: 700;
+        text-decoration: none;
+        transition: .25s;
+        box-shadow: 0 7px 18px rgba(37,99,235,.2);
+    }
+
+    .primary-btn:hover {
+        background: #1d4ed8;
+        color: white;
+        transform: translateY(-3px);
+    }
+
+    .secondary-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 14px 20px;
+        color: #172554;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .secondary-btn:hover {
+        color: #2563eb;
+    }
+
+    .hero-note {
+        margin-top: 22px;
+        color: #64748b;
+        font-size: 13px;
+    }
+
+    /* CSS DASHBOARD PREVIEW */
+    .preview-wrap {
+        max-width: 490px;
+        margin: auto;
+        padding: 15px;
+        border: 1px solid #e2e8f0;
+        border-radius: 22px;
+        background: white;
+        box-shadow: 0 25px 65px rgba(23,37,84,.12);
+        transform: rotate(1deg);
+    }
+
+    .preview-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 8px 18px;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .preview-brand {
+        color: #172554;
+        font-weight: 800;
+        font-size: 17px;
+    }
+
+    .preview-dots {
+        display: flex;
+        gap: 5px;
+    }
+
+    .preview-dots span {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #cbd5e1;
+    }
+
+    .preview-body {
+        padding: 22px 10px 12px;
+    }
+
+    .preview-heading {
+        color: #172554;
+        font-size: 20px;
+        font-weight: 800;
+    }
+
+    .preview-subtitle {
+        color: #94a3b8;
+        font-size: 12px;
+        margin-top: 5px;
+    }
+
+    .preview-stats {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        margin: 22px 0;
+    }
+
+    .preview-stat {
+        padding: 16px;
+        border: 1px solid #e2e8f0;
+        border-radius: 13px;
+        background: #f8fafc;
+    }
+
+    .preview-stat small {
+        display: block;
+        color: #64748b;
+        font-size: 11px;
+    }
+
+    .preview-stat strong {
+        display: block;
+        color: #172554;
+        font-size: 25px;
+        margin-top: 5px;
+    }
+
+    .preview-stat i {
+        color: #2563eb;
+        margin-right: 5px;
+    }
+
+    .preview-list-title {
+        color: #172554;
+        font-size: 14px;
+        font-weight: 800;
+        margin-bottom: 13px;
+    }
+
+    .preview-ticket {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        padding: 13px 10px;
+        border-top: 1px solid #f1f5f9;
+    }
+
+    .ticket-info strong {
+        display: block;
+        color: #334155;
+        font-size: 12px;
+    }
+
+    .ticket-info small {
+        color: #94a3b8;
+        font-size: 10px;
+    }
+
+    .ticket-status {
+        padding: 6px 9px;
+        border-radius: 20px;
+        font-size: 10px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .status-pending {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+    .status-progress {
+        background: #dbeafe;
+        color: #1d4ed8;
+    }
+
+    .status-resolved {
+        background: #dcfce7;
+        color: #166534;
+    }
+
+    /* SECTION HEADINGS */
+    .section-heading {
+        color: #172554;
+        font-weight: 800;
+        letter-spacing: -.5px;
+    }
+
+    .section-subtitle {
+        max-width: 650px;
+        margin: 12px auto 0;
+        color: #64748b;
+        line-height: 1.8;
+    }
+
+    /* FEATURES */
+    .features-section {
+        padding: 85px 0;
+    }
+
+    .feature-card {
+        height: 100%;
+        padding: 30px 25px;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        background: white;
+        transition: .3s;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-6px);
+        border-color: #bfdbfe;
+        box-shadow: 0 16px 35px rgba(15,23,42,.07);
+    }
+
+    .feature-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 55px;
+        height: 55px;
+        margin-bottom: 22px;
+        border-radius: 14px;
+        background: #eff6ff;
+        color: #2563eb;
+        font-size: 24px;
+    }
+
+    .feature-card h5 {
+        color: #172554;
+        font-weight: 800;
+        margin-bottom: 12px;
+    }
+
+    .feature-card p {
+        color: #64748b;
+        font-size: 14px;
+        line-height: 1.8;
+        margin: 0;
+    }
+
+    /* HOW IT WORKS */
+    .workflow-section {
+        padding: 80px 0;
+        background: white;
+    }
+
+    .step-card {
+        position: relative;
+        height: 100%;
+        padding: 30px 20px;
+        text-align: center;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        background: #fff;
+    }
+
+    .step-number {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 52px;
+        height: 52px;
+        margin: 0 auto 20px;
+        border-radius: 15px;
+        background: #2563eb;
+        color: white;
+        font-size: 21px;
+        font-weight: 800;
+    }
+
+    .step-card h6 {
+        color: #172554;
+        font-weight: 800;
+        margin-bottom: 10px;
+    }
+
+    .step-card p {
+        color: #64748b;
+        font-size: 13px;
+        line-height: 1.8;
+        margin: 0;
+    }
+
+    /* CTA */
+    .cta-section {
+        padding: 75px 20px;
+        margin: 75px 0;
+        border-radius: 22px;
+        text-align: center;
+        color: white;
+        background: linear-gradient(120deg, #172554, #1e40af, #2563eb);
+    }
+
+    .cta-section h2 {
+        font-size: clamp(27px, 4vw, 38px);
+        font-weight: 800;
+    }
+
+    .cta-section p {
+        max-width: 620px;
+        margin: 15px auto 25px;
+        color: #dbeafe;
+        line-height: 1.8;
+    }
+
+    .cta-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 13px 25px;
+        border-radius: 10px;
+        background: white;
+        color: #1d4ed8;
+        font-weight: 800;
+        text-decoration: none;
+        transition: .25s;
+    }
+
+    .cta-btn:hover {
+        background: #dbeafe;
+        color: #172554;
+        transform: translateY(-3px);
+    }
+
+    @media (max-width: 991px) {
+        .hero-content {
+            max-width: 700px;
+            margin: 0 auto 45px;
+            text-align: center;
+        }
+
+        .hero-description {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .preview-wrap {
+            max-width: 520px;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .hero-section {
+            padding: 65px 0;
+        }
+
+        .hero-section h1 {
+            letter-spacing: -1px;
+        }
+
+        .preview-wrap {
+            padding: 9px;
+            transform: none;
+        }
+
+        .preview-body {
+            padding: 16px 6px 8px;
+        }
+
+        .features-section,
+        .workflow-section {
+            padding: 60px 0;
+        }
+
+        .cta-section {
+            padding: 55px 18px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="home-page">
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+
+                <div class="col-lg-6">
+                    <div class="hero-content">
+
+                        <div class="hero-label">
+                            <i class="bi bi-mortarboard-fill"></i>
+                            SMART CAMPUS MANAGEMENT
+                        </div>
+
+                        <h1>
+                            Your Campus.<br>
+                            Your Voice.<br>
+                            <span>Our Responsibility.</span>
+                        </h1>
+
+                        <p class="hero-description">
+                            CampusCare makes campus issue management
+                            simple and transparent. Submit complaints,
+                            monitor progress and stay informed through
+                            one convenient platform.
+                        </p>
+
+                        <div class="d-flex flex-wrap align-items-center justify-content-lg-start justify-content-center gap-2">
+
+                            <a href="{{ url_for('auth.register') }}"
+                               class="primary-btn">
+                                Get Started
+                                <i class="bi bi-arrow-right"></i>
+                            </a>
+
+                            <a href="{{ url_for('auth.login') }}"
+                               class="secondary-btn">
+                                <i class="bi bi-box-arrow-in-right"></i>
+                                Student Login
+                            </a>
+
+                        </div>
+
+                        <div class="hero-note">
+                            <i class="bi bi-shield-check text-primary me-1"></i>
+                            A simple and organized campus support experience
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- CSS DASHBOARD PREVIEW -->
+                <div class="col-lg-6">
+
+                    <div class="preview-wrap">
+
+                        <div class="preview-topbar">
+                            <div class="preview-brand">
+                                <i class="bi bi-mortarboard-fill text-primary me-2"></i>
+                                CampusCare
+                            </div>
+
+                            <div class="preview-dots">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </div>
+
+                        <div class="preview-body">
+
+                            <div class="preview-heading">
+                                Complaint Overview
+                            </div>
+
+                            <div class="preview-subtitle">
+                                Example of complaint status tracking
+                            </div>
+
+                            <div class="preview-stats">
+
+                                <div class="preview-stat">
+                                    <small>
+                                        <i class="bi bi-file-earmark-text"></i>
+                                        Total Complaints
+                                    </small>
+                                    <strong>--</strong>
+                                </div>
+
+                                <div class="preview-stat">
+                                    <small>
+                                        <i class="bi bi-clock-history"></i>
+                                        Pending
+                                    </small>
+                                    <strong>--</strong>
+                                </div>
+
+                            </div>
+
+                            <div class="preview-list-title">
+                                Complaint Status Preview
+                            </div>
+
+                            <div class="preview-ticket">
+                                <div class="ticket-info">
+                                    <strong>Classroom Maintenance</strong>
+                                    <small>Example complaint</small>
+                                </div>
+                                <span class="ticket-status status-pending">
+                                    Pending
+                                </span>
+                            </div>
+
+                            <div class="preview-ticket">
+                                <div class="ticket-info">
+                                    <strong>Computer Lab Issue</strong>
+                                    <small>Example complaint</small>
+                                </div>
+                                <span class="ticket-status status-progress">
+                                    In Progress
+                                </span>
+                            </div>
+
+                            <div class="preview-ticket">
+                                <div class="ticket-info">
+                                    <strong>Water Supply Issue</strong>
+                                    <small>Example complaint</small>
+                                </div>
+                                <span class="ticket-status status-resolved">
+                                    Resolved
+                                </span>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- FEATURES SECTION -->
+    <section class="features-section">
+        <div class="container">
+
+            <div class="text-center mb-5">
+                <h2 class="section-heading">Everything You Need in One Place</h2>
+
+                <p class="section-subtitle">
+                    CampusCare provides a convenient way for students
+                    and administrators to manage campus issues.
+                </p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-chat-square-text-fill"></i>
+                        </div>
+                        <h5>Easy Complaint Submission</h5>
+                        <p>
+                            Submit campus-related complaints with
+                            clear descriptions and relevant categories.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-graph-up-arrow"></i>
+                        </div>
+                        <h5>Complaint Tracking</h5>
+                        <p>
+                            Follow complaint progress and check whether
+                            an issue is pending, in progress or resolved.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+                        <h5>Admin Management</h5>
+                        <p>
+                            Administrators can review student complaints
+                            and update their resolution status.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-bell"></i>
+                        </div>
+                        <h5>Status Updates</h5>
+                        <p>
+                            Stay informed about changes to your
+                            complaint through the platform.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-people-fill"></i>
+                        </div>
+                        <h5>Student Management</h5>
+                        <p>
+                            Provide administrators with an organized
+                            way to manage registered student accounts.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-clock-history"></i>
+                        </div>
+                        <h5>Organized Records</h5>
+                        <p>
+                            Keep submitted complaints organized so
+                            students and administrators can review them.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- WORKFLOW SECTION -->
+    <section class="workflow-section">
+        <div class="container">
+
+            <div class="text-center mb-5">
+                <h2 class="section-heading">How CampusCare Works</h2>
+                <p class="section-subtitle">
+                    Three simple steps to report and manage campus issues.
+                </p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+                    <div class="step-card">
+                        <div class="step-number">01</div>
+                        <h6>Create Your Account</h6>
+                        <p>
+                            Register with your details to access
+                            the CampusCare student platform.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="step-card">
+                        <div class="step-number">02</div>
+                        <h6>Submit Your Complaint</h6>
+                        <p>
+                            Explain your campus issue and submit
+                            your complaint through your account.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="step-card">
+                        <div class="step-number">03</div>
+                        <h6>Track the Resolution</h6>
+                        <p>
+                            Check complaint status and stay updated
+                            as the administrator handles your issue.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- CALL TO ACTION -->
+    <section class="container">
+
+        <div class="cta-section">
+
+            <h2>Let's Build a Better Campus Together.</h2>
+
+            <p>
+                Be part of a more organized campus environment.
+                Join CampusCare and make your voice heard.
+            </p>
+
+            <a href="{{ url_for('auth.register') }}"
+               class="cta-btn">
+                Create Your Account
+                <i class="bi bi-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,373 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Profile | CampusCare{% endblock %}
+
+{% block extra_css %}
+<style>
+    .profile-page {
+        padding: 40px 15px 55px;
+        background: #f8fafc;
+        min-height: 75vh;
+    }
+
+    .profile-wrapper {
+        max-width: 850px;
+        margin: auto;
+    }
+
+    .profile-heading {
+        margin-bottom: 25px;
+    }
+
+    .profile-heading h2 {
+        color: #172554;
+        font-weight: 750;
+        margin-bottom: 6px;
+    }
+
+    .profile-heading p {
+        color: #64748b;
+        margin: 0;
+    }
+
+    .profile-card {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+    }
+
+    .profile-banner {
+        background: linear-gradient(120deg, #172554, #2563eb);
+        padding: 30px 25px 75px;
+        color: white;
+    }
+
+    .profile-banner h4 {
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
+
+    .profile-banner p {
+        margin: 0;
+        color: #dbeafe;
+        font-size: 14px;
+    }
+
+    .profile-avatar-section {
+        text-align: center;
+        margin-top: -55px;
+        padding: 0 20px;
+    }
+
+    .profile-avatar {
+        width: 105px;
+        height: 105px;
+        border-radius: 50%;
+        border: 5px solid white;
+        background: linear-gradient(135deg, #2563eb, #172554);
+        color: white;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 40px;
+        font-weight: 750;
+        box-shadow: 0 4px 15px rgba(15, 23, 42, 0.15);
+    }
+
+    .profile-name {
+        color: #172554;
+        font-weight: 750;
+        margin-top: 12px;
+        margin-bottom: 7px;
+    }
+
+    .student-badge {
+        background: #dcfce7;
+        color: #166534;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .profile-body {
+        padding: 30px;
+    }
+
+    .section-title {
+        color: #172554;
+        font-size: 17px;
+        font-weight: 700;
+        margin-bottom: 22px;
+    }
+
+    .form-label {
+        color: #334155;
+        font-weight: 650;
+        margin-bottom: 8px;
+    }
+
+    .form-control {
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        padding: 12px 14px;
+        color: #334155;
+    }
+
+    .form-control:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .form-control[readonly] {
+        background: #f1f5f9;
+        color: #64748b;
+        cursor: not-allowed;
+    }
+
+    .profile-note {
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+        border-radius: 10px;
+        padding: 14px;
+        color: #475569;
+        font-size: 13px;
+        margin-bottom: 24px;
+    }
+
+    .update-btn {
+        background: linear-gradient(135deg, #2563eb, #1d4ed8);
+        color: white;
+        border: none;
+        border-radius: 9px;
+        padding: 11px 23px;
+        font-weight: 650;
+    }
+
+    .update-btn:hover {
+        background: #1e40af;
+        color: white;
+    }
+
+    .back-btn {
+        border-radius: 9px;
+        padding: 11px 20px;
+        font-weight: 600;
+    }
+
+    @media (max-width: 576px) {
+        .profile-body {
+            padding: 22px 17px;
+        }
+
+        .profile-banner {
+            padding: 25px 20px 70px;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="profile-page">
+
+    <div class="profile-wrapper">
+
+        <!-- PAGE HEADING -->
+        <div class="profile-heading">
+
+            <h2>
+                <i class="bi bi-person-circle me-2"></i>
+                My Profile
+            </h2>
+
+            <p>View and manage your CampusCare student account.</p>
+
+        </div>
+
+
+        <!-- PROFILE CARD -->
+        <div class="profile-card">
+
+            <!-- BLUE HEADER -->
+            <div class="profile-banner">
+
+                <h4>Student Account</h4>
+
+                <p>CampusCare Student Portal</p>
+
+            </div>
+
+
+            <!-- PROFILE AVATAR -->
+            <div class="profile-avatar-section">
+
+                <div class="profile-avatar">
+                    {{ user.name[0]|upper if user.name else 'S' }}
+                </div>
+
+                <h4 class="profile-name">{{ user.name }}</h4>
+
+                <span class="student-badge">
+                    <i class="bi bi-patch-check-fill me-1"></i>
+                    Student Account
+                </span>
+
+            </div>
+
+
+            <!-- PROFILE FORM -->
+            <div class="profile-body">
+
+                <div class="profile-note">
+
+                    <i class="bi bi-info-circle-fill me-2"></i>
+
+                    You can update your name and email address below.
+                    Your Student ID and Registration Date are read-only.
+
+                </div>
+
+
+                <h5 class="section-title">
+                    <i class="bi bi-person-lines-fill me-2"></i>
+                    Personal Information
+                </h5>
+
+
+                <form method="POST">
+
+                    <!-- STUDENT ID -->
+                    <div class="mb-4">
+
+                        <label class="form-label">
+                            Student ID
+                        </label>
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            value="{{ user.id }}"
+                            readonly
+                        >
+
+                    </div>
+
+
+                    <!-- FULL NAME -->
+                    <div class="mb-4">
+
+                        <label class="form-label">
+                            Full Name
+                        </label>
+
+                        <div class="input-group">
+
+                            <span class="input-group-text bg-light">
+                                <i class="bi bi-person"></i>
+                            </span>
+
+                            <input
+                                type="text"
+                                name="name"
+                                class="form-control"
+                                value="{{ user.name }}"
+                                maxlength="100"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+                    <div class="mb-4">
+
+                        <label class="form-label">
+                            Email Address
+                        </label>
+
+                        <div class="input-group">
+
+                            <span class="input-group-text bg-light">
+                                <i class="bi bi-envelope"></i>
+                            </span>
+
+                            <input
+                                type="email"
+                                name="email"
+                                class="form-control"
+                                value="{{ user.email }}"
+                                maxlength="120"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- REGISTRATION DATE -->
+                    <div class="mb-4">
+
+                        <label class="form-label">
+                            Registration Date
+                        </label>
+
+                        <div class="input-group">
+
+                            <span class="input-group-text bg-light">
+                                <i class="bi bi-calendar-check"></i>
+                            </span>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                value="{{ user.created_at.strftime('%d-%m-%Y') if user.created_at else 'N/A' }}"
+                                readonly
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <hr class="my-4">
+
+
+                    <!-- ACTION BUTTONS -->
+                    <div class="d-flex flex-wrap gap-2">
+
+                        <button type="submit" class="btn update-btn">
+
+                            <i class="bi bi-check-circle me-2"></i>
+                            Update Profile
+
+                        </button>
+
+                        <a href="{{ url_for('main.dashboard') }}"
+                           class="btn btn-outline-secondary back-btn">
+
+                            <i class="bi bi-arrow-left me-2"></i>
+                            Back to Dashboard
+
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

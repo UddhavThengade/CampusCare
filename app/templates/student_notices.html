@@ -1,0 +1,96 @@
+
+{% extends "base.html" %}
+
+{% block title %}Campus Notices | CampusCare{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">
+                <i class="bi bi-megaphone-fill text-primary me-2"></i>
+                Campus Notices
+            </h2>
+            <p class="text-muted mb-0">
+                Stay updated with the latest college announcements.
+            </p>
+        </div>
+
+        <a href="{{ url_for('main.dashboard') }}"
+   class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-1"></i>
+            Back to Dashboard
+        </a>
+    </div>
+
+    {% if notices %}
+
+        {% for notice in notices %}
+
+        <div class="card border-0 shadow-sm rounded-4 mb-4">
+
+            <div class="card-body p-4">
+
+                <div class="d-flex justify-content-between align-items-start gap-2 flex-wrap">
+
+                    <h5 class="fw-bold text-primary mb-2">
+                        <i class="bi bi-bell-fill me-2"></i>
+                        {{ notice.title }}
+                    </h5>
+
+                    <span class="badge bg-success">
+                        Announcement
+                    </span>
+
+                </div>
+
+                <div class="text-muted small mb-3">
+                    <i class="bi bi-calendar-event me-1"></i>
+                    Published:
+                    {{ notice.created_at.strftime('%d %B %Y, %I:%M %p') }}
+                </div>
+
+                <hr>
+
+                <div class="notice-message"
+                     style="white-space: pre-line; line-height: 1.8;">
+                    {{ notice.message }}
+                </div>
+
+                <hr>
+
+                <small class="text-muted">
+                    <i class="bi bi-person-circle me-1"></i>
+                    Published by CampusCare Administration
+                </small>
+
+            </div>
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body text-center py-5">
+
+                <i class="bi bi-megaphone display-3 text-muted"></i>
+
+                <h5 class="mt-3 fw-bold">
+                    No Notices Available
+                </h5>
+
+                <p class="text-muted mb-0">
+                    College announcements will appear here when published by Admin.
+                </p>
+
+            </div>
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

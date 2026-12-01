@@ -1,0 +1,437 @@
+
+{% extends "base.html" %}
+
+{% block title %}Notifications | CampusCare{% endblock %}
+
+{% block extra_css %}
+<style>
+    .notification-page {
+        max-width: 1150px;
+        margin: 0 auto;
+        padding: 40px 18px 70px;
+    }
+
+    .notification-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 18px;
+        margin-bottom: 30px;
+    }
+
+    .notification-heading h2 {
+        font-weight: 800;
+        color: #172554;
+        margin-bottom: 7px;
+    }
+
+    .notification-heading p {
+        color: #64748b;
+        margin: 0;
+    }
+
+    .notification-summary {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 25px;
+        flex-wrap: wrap;
+    }
+
+    .summary-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 18px 22px;
+        min-width: 160px;
+        box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+    }
+
+    .summary-card span {
+        display: block;
+        color: #64748b;
+        font-size: 13px;
+        margin-bottom: 5px;
+    }
+
+    .summary-card strong {
+        color: #172554;
+        font-size: 25px;
+        font-weight: 800;
+    }
+
+    .notification-toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+
+    .notification-toolbar h5 {
+        color: #172554;
+        font-weight: 750;
+        margin: 0;
+    }
+
+    .notification-card {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 15px;
+        padding: 22px;
+        margin-bottom: 15px;
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.035);
+        transition: 0.2s ease;
+    }
+
+    .notification-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 22px rgba(15, 23, 42, 0.07);
+    }
+
+    .notification-card.unread {
+        background: #f0f7ff;
+        border-left: 4px solid #2563eb;
+    }
+
+    .notification-icon {
+        width: 48px;
+        height: 48px;
+        min-width: 48px;
+        border-radius: 13px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 21px;
+        background: #e0ecff;
+        color: #2563eb;
+    }
+
+    .notification-icon.announcement {
+        background: #fef3c7;
+        color: #b45309;
+    }
+
+    .notification-content {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .notification-title-row {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 9px;
+        margin-bottom: 7px;
+    }
+
+    .notification-title {
+        color: #172554;
+        font-size: 16px;
+        font-weight: 750;
+        margin: 0;
+    }
+
+    .notification-message {
+        color: #475569;
+        font-size: 14px;
+        line-height: 1.7;
+        margin-bottom: 10px;
+        overflow-wrap: anywhere;
+    }
+
+    .notification-date {
+        color: #94a3b8;
+        font-size: 12px;
+    }
+
+    .notification-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 13px;
+    }
+
+    .notification-actions form {
+        margin: 0;
+    }
+
+    .notification-actions .btn {
+        border-radius: 8px;
+        font-size: 12px;
+        padding: 7px 12px;
+    }
+
+    .unread-label {
+        display: inline-block;
+        background: #dbeafe;
+        color: #1d4ed8;
+        font-size: 10px;
+        font-weight: 800;
+        padding: 4px 8px;
+        border-radius: 20px;
+        text-transform: uppercase;
+    }
+
+    .empty-notifications {
+        text-align: center;
+        background: #ffffff;
+        border: 1px dashed #cbd5e1;
+        border-radius: 18px;
+        padding: 65px 20px;
+    }
+
+    .empty-notifications i {
+        font-size: 55px;
+        color: #94a3b8;
+        margin-bottom: 15px;
+    }
+
+    .empty-notifications h4 {
+        color: #172554;
+        font-weight: 750;
+    }
+
+    .empty-notifications p {
+        color: #64748b;
+    }
+
+    @media (max-width: 576px) {
+        .notification-card {
+            padding: 16px;
+            gap: 12px;
+        }
+
+        .notification-icon {
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+            font-size: 18px;
+        }
+
+        .notification-header {
+            align-items: flex-start;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="notification-page">
+
+    <!-- PAGE HEADER -->
+    <div class="notification-header">
+
+        <div class="notification-heading">
+            <h2>
+                <i class="bi bi-bell-fill me-2"></i>
+                Notifications
+            </h2>
+
+            <p>
+                Stay updated with your complaints and campus announcements.
+            </p>
+        </div>
+
+        <a href="{{ url_for('main.dashboard') }}"
+           class="btn btn-outline-primary">
+            <i class="bi bi-arrow-left me-1"></i>
+            Back to Dashboard
+        </a>
+
+    </div>
+
+
+    <!-- SUMMARY -->
+    <div class="notification-summary">
+
+        <div class="summary-card">
+            <span>Total Notifications</span>
+            <strong>{{ notifications|length }}</strong>
+        </div>
+
+        <div class="summary-card">
+            <span>Unread Notifications</span>
+            <strong>{{ unread_count }}</strong>
+        </div>
+
+    </div>
+
+
+    <!-- TOOLBAR -->
+    <div class="notification-toolbar">
+
+        <h5>
+            <i class="bi bi-inbox me-2"></i>
+            All Notifications
+        </h5>
+
+        {% if unread_count > 0 %}
+
+        <form method="POST"
+              action="{{ url_for('main.mark_all_notifications_read') }}">
+
+            <button type="submit"
+                    class="btn btn-primary btn-sm">
+
+                <i class="bi bi-check2-all me-1"></i>
+                Mark All as Read
+
+            </button>
+
+        </form>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- NOTIFICATION LIST -->
+    {% if notifications %}
+
+        {% for notification in notifications %}
+
+            <div class="notification-card
+                {% if not notification.is_read %}unread{% endif %}">
+
+                <!-- ICON -->
+                <div class="notification-icon
+                    {% if notification.notification_type == 'announcement' %}
+                        announcement
+                    {% endif %}">
+
+                    {% if notification.notification_type == 'announcement' %}
+                        <i class="bi bi-megaphone-fill"></i>
+                    {% elif notification.notification_type == 'complaint' %}
+                        <i class="bi bi-clipboard-check-fill"></i>
+                    {% else %}
+                        <i class="bi bi-bell-fill"></i>
+                    {% endif %}
+
+                </div>
+
+
+                <!-- CONTENT -->
+                <div class="notification-content">
+
+                    <div class="notification-title-row">
+
+                        <h6 class="notification-title">
+                            {{ notification.title }}
+                        </h6>
+
+                        {% if not notification.is_read %}
+                            <span class="unread-label">New</span>
+                        {% endif %}
+
+                    </div>
+
+
+                    <div class="notification-message">
+                        {{ notification.message }}
+                    </div>
+
+
+                    <div class="notification-date">
+
+                        <i class="bi bi-clock me-1"></i>
+
+                        {% if notification.created_at %}
+                            {{ notification.created_at.strftime("%d %b %Y, %I:%M %p") }}
+                        {% else %}
+                            Date unavailable
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- ACTIONS -->
+                    <div class="notification-actions">
+
+                        {% if notification.link %}
+
+                            <a href="{{ notification.link }}"
+                               class="btn btn-outline-primary">
+
+                                <i class="bi bi-box-arrow-up-right me-1"></i>
+                                View Details
+
+                            </a>
+
+                        {% endif %}
+
+
+                        {% if not notification.is_read %}
+
+                            <form method="POST"
+                                  action="{{ url_for('main.mark_notification_read', notification_id=notification.id) }}">
+
+                                <button type="submit"
+                                        class="btn btn-outline-success">
+
+                                    <i class="bi bi-check2 me-1"></i>
+                                    Mark as Read
+
+                                </button>
+
+                            </form>
+
+                        {% endif %}
+
+
+                        <form method="POST"
+                              action="{{ url_for('main.delete_notification', notification_id=notification.id) }}"
+                              onsubmit="return confirm('Are you sure you want to delete this notification?');">
+
+                            <button type="submit"
+                                    class="btn btn-outline-danger">
+
+                                <i class="bi bi-trash me-1"></i>
+                                Delete
+
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <!-- EMPTY STATE -->
+        <div class="empty-notifications">
+
+            <i class="bi bi-bell-slash"></i>
+
+            <h4>No Notifications Yet</h4>
+
+            <p>
+                You are all caught up! New complaint updates and
+                campus announcements will appear here.
+            </p>
+
+            <a href="{{ url_for('main.dashboard') }}"
+               class="btn btn-primary mt-2">
+
+                Go to Dashboard
+
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

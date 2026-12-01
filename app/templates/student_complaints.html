@@ -1,0 +1,552 @@
+
+{% extends "base.html" %}
+
+{% block title %}Student Complaints | CampusCare{% endblock %}
+
+{% block extra_css %}
+<style>
+    .complaints-page {
+        max-width: 1400px;
+        margin: auto;
+        padding: 35px 18px 55px;
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 28px;
+    }
+
+    .page-header h2 {
+        color: #172554;
+        font-weight: 800;
+        margin-bottom: 6px;
+    }
+
+    .page-header p {
+        color: #64748b;
+        margin: 0;
+    }
+
+    .info-card,
+    .summary-card,
+    .history-card {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        box-shadow: 0 5px 20px rgba(15, 23, 42, 0.05);
+        overflow: hidden;
+    }
+
+    .section-header {
+        background: linear-gradient(135deg, #172554, #2563eb);
+        color: white;
+        padding: 17px 22px;
+    }
+
+    .section-header h5 {
+        font-weight: 750;
+        margin: 0;
+    }
+
+    .info-body {
+        padding: 25px;
+    }
+
+    .info-item {
+        padding: 12px 15px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        height: 100%;
+    }
+
+    .info-label {
+        color: #64748b;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        margin-bottom: 7px;
+    }
+
+    .info-value {
+        color: #172554;
+        font-weight: 700;
+        overflow-wrap: anywhere;
+        margin: 0;
+    }
+
+    .student-avatar {
+        width: 55px;
+        height: 55px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: #dbeafe;
+        color: #1d4ed8;
+        font-size: 22px;
+        font-weight: 800;
+        flex-shrink: 0;
+    }
+
+    .summary-card {
+        padding: 22px 25px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        margin-top: 24px;
+        margin-bottom: 24px;
+    }
+
+    .summary-card h6 {
+        color: #64748b;
+        font-weight: 700;
+        margin-bottom: 7px;
+    }
+
+    .summary-count {
+        color: #2563eb;
+        font-size: 34px;
+        font-weight: 850;
+        line-height: 1;
+    }
+
+    .summary-icon {
+        width: 55px;
+        height: 55px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 14px;
+        background: #dbeafe;
+        color: #2563eb;
+        font-size: 25px;
+    }
+
+    .history-body {
+        padding: 22px;
+    }
+
+    .complaints-table {
+        min-width: 1050px;
+        margin-bottom: 0;
+        vertical-align: middle;
+    }
+
+    .complaints-table thead th {
+        background: #172554;
+        color: white;
+        padding: 15px 12px;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+        border: none;
+    }
+
+    .complaints-table tbody td {
+        padding: 15px 12px;
+        font-size: 13px;
+        color: #475569;
+        border-color: #e2e8f0;
+    }
+
+    .complaints-table tbody tr:hover {
+        background: #f8fafc;
+    }
+
+    .complaint-id {
+        color: #2563eb;
+        font-weight: 750;
+    }
+
+    .complaint-title {
+        color: #172554;
+        font-weight: 700;
+    }
+
+    .category-badge {
+        background: #eff6ff;
+        color: #1d4ed8;
+        border: 1px solid #bfdbfe;
+        padding: 6px 10px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .status-badge {
+        display: inline-block;
+        padding: 7px 11px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 750;
+        white-space: nowrap;
+    }
+
+    .status-pending {
+        background: #fee2e2;
+        color: #b91c1c;
+    }
+
+    .status-progress {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+    .status-resolved {
+        background: #dcfce7;
+        color: #166534;
+    }
+
+    .description-text {
+        max-width: 220px;
+        color: #64748b;
+        line-height: 1.5;
+    }
+
+    .submitted-date {
+        white-space: nowrap;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 50px 20px;
+        color: #64748b;
+    }
+
+    .empty-state i {
+        font-size: 45px;
+        color: #94a3b8;
+        display: block;
+        margin-bottom: 12px;
+    }
+
+    .empty-state h5 {
+        color: #172554;
+        font-weight: 750;
+    }
+
+    @media (max-width: 576px) {
+        .complaints-page {
+            padding: 25px 12px 40px;
+        }
+
+        .page-header .btn {
+            width: 100%;
+        }
+
+        .info-body,
+        .history-body {
+            padding: 16px;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="complaints-page">
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+
+        <div>
+            <h2>
+                <i class="bi bi-clipboard2-data-fill me-2"></i>
+                Student Complaints
+            </h2>
+
+            <p>
+                View and monitor all complaints submitted by this student.
+            </p>
+        </div>
+
+        <a href="{{ url_for('main.admin_students') }}"
+           class="btn btn-outline-secondary px-4">
+
+            <i class="bi bi-arrow-left me-2"></i>
+            Back to Students
+
+        </a>
+
+    </div>
+
+
+    <!-- STUDENT INFORMATION -->
+    <div class="info-card">
+
+        <div class="section-header">
+
+            <h5>
+                <i class="bi bi-person-vcard-fill me-2"></i>
+                Student Information
+            </h5>
+
+        </div>
+
+
+        <div class="info-body">
+
+            <div class="d-flex align-items-center gap-3 mb-4">
+
+                <div class="student-avatar">
+                    {{ student.name[0]|upper if student.name else 'S' }}
+                </div>
+
+                <div>
+                    <h5 class="fw-bold mb-1" style="color:#172554;">
+                        {{ student.name }}
+                    </h5>
+
+                    <span class="text-muted small">
+                        Student ID: #{{ student.id }}
+                    </span>
+                </div>
+
+            </div>
+
+
+            <div class="row g-3">
+
+                <div class="col-md-4">
+
+                    <div class="info-item">
+
+                        <div class="info-label">
+                            <i class="bi bi-hash me-1"></i>
+                            Student ID
+                        </div>
+
+                        <p class="info-value">
+                            #{{ student.id }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-4">
+
+                    <div class="info-item">
+
+                        <div class="info-label">
+                            <i class="bi bi-person me-1"></i>
+                            Student Name
+                        </div>
+
+                        <p class="info-value">
+                            {{ student.name }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-4">
+
+                    <div class="info-item">
+
+                        <div class="info-label">
+                            <i class="bi bi-envelope me-1"></i>
+                            Email Address
+                        </div>
+
+                        <p class="info-value">
+                            {{ student.email }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- COMPLAINT SUMMARY -->
+    <div class="summary-card">
+
+        <div>
+
+            <h6>Total Complaints Submitted</h6>
+
+            <div class="summary-count">
+                {{ complaints|length }}
+            </div>
+
+            <small class="text-muted">
+                Complete complaint history
+            </small>
+
+        </div>
+
+        <div class="summary-icon">
+            <i class="bi bi-clipboard-check-fill"></i>
+        </div>
+
+    </div>
+
+
+    <!-- COMPLAINT HISTORY -->
+    <div class="history-card">
+
+        <div class="section-header">
+
+            <h5>
+                <i class="bi bi-clock-history me-2"></i>
+                Complaint History
+            </h5>
+
+        </div>
+
+
+        <div class="history-body">
+
+            {% if complaints %}
+
+            <div class="table-responsive">
+
+                <table class="table table-hover complaints-table">
+
+                    <thead>
+                        <tr>
+                            <th>Complaint ID</th>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Description</th>
+                            <th>Status</th>
+                            <th>Submitted Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for complaint in complaints %}
+
+                        <tr>
+
+                            <td>
+                                <span class="complaint-id">
+                                    #{{ complaint.id }}
+                                </span>
+                            </td>
+
+
+                            <td>
+                                <span class="complaint-title">
+                                    {{ complaint.title }}
+                                </span>
+                            </td>
+
+
+                            <td>
+                                <span class="category-badge">
+                                    {{ complaint.category }}
+                                </span>
+                            </td>
+
+
+                            <td>
+                                <div class="description-text">
+                                    {{ complaint.description|truncate(60) }}
+                                </div>
+                            </td>
+
+
+                            <td>
+
+                                {% if complaint.status == "Resolved" %}
+
+                                    <span class="status-badge status-resolved">
+                                        <i class="bi bi-check-circle-fill me-1"></i>
+                                        Resolved
+                                    </span>
+
+                                {% elif complaint.status == "In Progress" %}
+
+                                    <span class="status-badge status-progress">
+                                        <i class="bi bi-arrow-repeat me-1"></i>
+                                        In Progress
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status-badge status-pending">
+                                        <i class="bi bi-clock-fill me-1"></i>
+                                        Pending
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <td>
+                                <span class="submitted-date">
+                                    <i class="bi bi-calendar3 me-1"></i>
+
+                                    {{ complaint.created_at.strftime('%d-%m-%Y') if complaint.created_at else 'N/A' }}
+                                </span>
+                            </td>
+
+
+                            <td>
+
+                                <a href="{{ url_for('main.complaint_details', complaint_id=complaint.id) }}"
+                                   class="btn btn-info btn-sm text-white">
+
+                                    <i class="bi bi-eye-fill me-1"></i>
+                                    View Details
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            {% else %}
+
+            <!-- EMPTY STATE -->
+            <div class="empty-state">
+
+                <i class="bi bi-clipboard-x"></i>
+
+                <h5>No Complaints Found</h5>
+
+                <p class="mb-0">
+                    This student has not submitted any complaints yet.
+                </p>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

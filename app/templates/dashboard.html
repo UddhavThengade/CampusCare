@@ -1,0 +1,664 @@
+
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard | CampusCare{% endblock %}
+
+{% block extra_css %}
+
+<style>
+
+/* DASHBOARD */
+
+.student-dashboard {
+    padding-top: 30px;
+    padding-bottom: 35px;
+}
+
+/* WELCOME BANNER */
+
+.welcome-banner {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(115deg, #172554, #1d4ed8, #3b82f6);
+    border-radius: 18px;
+    padding: 35px;
+    color: white;
+    margin-bottom: 30px;
+    box-shadow: 0 12px 30px rgba(37, 99, 235, 0.16);
+}
+
+.welcome-banner::after {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.07);
+    right: -55px;
+    top: -90px;
+}
+
+.welcome-banner::before {
+    content: "";
+    position: absolute;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+    right: 100px;
+    bottom: -115px;
+}
+
+.welcome-content {
+    position: relative;
+    z-index: 1;
+}
+
+.welcome-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #bfdbfe;
+    margin-bottom: 10px;
+}
+
+.welcome-title {
+    font-size: 29px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.welcome-description {
+    font-size: 14px;
+    color: #dbeafe;
+    margin-bottom: 22px;
+    max-width: 550px;
+}
+
+.welcome-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    color: #1d4ed8;
+    padding: 11px 18px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.25s;
+}
+
+.welcome-btn:hover {
+    background: #eff6ff;
+    color: #1e40af;
+    transform: translateY(-2px);
+}
+
+/* SECTION HEADING */
+
+.dashboard-section-title {
+    color: #172554;
+    font-size: 19px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.dashboard-section-description {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+/* DASHBOARD CARDS */
+
+.dashboard-card {
+    background: white;
+    border: 1px solid #e8edf5;
+    border-radius: 15px;
+    padding: 24px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.035);
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.09);
+    border-color: #bfdbfe;
+}
+
+.card-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    font-size: 23px;
+    margin-bottom: 19px;
+}
+
+.icon-blue {
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.icon-green {
+    background: #ecfdf5;
+    color: #059669;
+}
+
+.icon-purple {
+    background: #f5f3ff;
+    color: #7c3aed;
+}
+
+.icon-orange {
+    background: #fff7ed;
+    color: #ea580c;
+}
+
+.card-heading {
+    font-size: 16px;
+    font-weight: 800;
+    color: #172554;
+    margin-bottom: 9px;
+}
+
+.card-description {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+.card-action {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 13px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.action-blue {
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.action-blue:hover {
+    background: #2563eb;
+    color: white;
+}
+
+.action-green {
+    background: #ecfdf5;
+    color: #059669;
+}
+
+.action-green:hover {
+    background: #059669;
+    color: white;
+}
+
+.action-purple {
+    background: #f5f3ff;
+    color: #7c3aed;
+}
+
+.action-purple:hover {
+    background: #7c3aed;
+    color: white;
+}
+
+.action-orange {
+    background: #fff7ed;
+    color: #ea580c;
+}
+
+.action-orange:hover {
+    background: #ea580c;
+    color: white;
+}
+
+/* PROFILE PANEL */
+
+.profile-panel {
+    background: white;
+    border: 1px solid #e8edf5;
+    border-radius: 15px;
+    padding: 25px;
+    margin-top: 30px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.035);
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.profile-avatar {
+    width: 55px;
+    height: 55px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #1d4ed8, #60a5fa);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+}
+
+.profile-name {
+    color: #172554;
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 4px;
+}
+
+.profile-role {
+    color: #64748b;
+    font-size: 12px;
+    margin: 0;
+}
+
+.profile-detail {
+    padding: 14px 0;
+    border-top: 1px solid #edf0f5;
+}
+
+.profile-detail-label {
+    color: #94a3b8;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    margin-bottom: 5px;
+}
+
+.profile-detail-value {
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* HELP PANEL */
+
+.help-panel {
+    height: 100%;
+    padding: 25px;
+    border-radius: 15px;
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+}
+
+.help-icon {
+    font-size: 27px;
+    color: #2563eb;
+    margin-bottom: 13px;
+}
+
+.help-heading {
+    font-size: 16px;
+    font-weight: 800;
+    color: #172554;
+}
+
+.help-description {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.help-link {
+    color: #2563eb;
+    font-weight: 700;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.help-link:hover {
+    text-decoration: underline;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    .welcome-banner {
+        padding: 27px 22px;
+    }
+
+    .welcome-title {
+        font-size: 23px;
+    }
+
+    .dashboard-card {
+        padding: 21px;
+    }
+
+}
+
+</style>
+
+{% endblock %}
+
+
+{% block content %}
+
+<div class="container student-dashboard">
+
+    <!-- WELCOME BANNER -->
+
+    <div class="welcome-banner">
+
+        <div class="welcome-content">
+
+            <div class="welcome-label">
+                Student Portal
+            </div>
+
+            <h1 class="welcome-title">
+                Welcome back, {{ user.name }}!
+                <i class="bi bi-hand-thumbs-up"></i>
+            </h1>
+
+            <p class="welcome-description">
+                Manage your campus complaints, track updates
+                and stay connected with your college administration.
+            </p>
+
+            <a href="{{ url_for('main.new_complaint') }}"
+               class="welcome-btn">
+
+                <i class="bi bi-plus-circle"></i>
+                Submit New Complaint
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- QUICK ACCESS -->
+
+    <div class="mb-4">
+
+        <h3 class="dashboard-section-title">
+            Quick Access
+        </h3>
+
+        <p class="dashboard-section-description">
+            Access your important CampusCare services.
+        </p>
+
+    </div>
+
+
+    <div class="row g-4">
+
+        <!-- MY COMPLAINTS -->
+
+        <div class="col-lg-4 col-md-6">
+
+            <div class="dashboard-card">
+
+                <div class="card-icon icon-blue">
+                    <i class="bi bi-clipboard-check"></i>
+                </div>
+
+                <h4 class="card-heading">
+                    My Complaints
+                </h4>
+
+                <p class="card-description">
+                    View your submitted complaints and
+                    track their current status and progress.
+                </p>
+
+                <a href="{{ url_for('main.my_complaints') }}"
+                   class="card-action action-blue">
+
+                    View My Complaints
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- SUBMIT COMPLAINT -->
+
+        <div class="col-lg-4 col-md-6">
+
+            <div class="dashboard-card">
+
+                <div class="card-icon icon-green">
+                    <i class="bi bi-plus-circle"></i>
+                </div>
+
+                <h4 class="card-heading">
+                    Submit Complaint
+                </h4>
+
+                <p class="card-description">
+                    Report a new campus issue or concern
+                    directly to your college administration.
+                </p>
+
+                <a href="{{ url_for('main.new_complaint') }}"
+                   class="card-action action-green">
+
+                    Create Complaint
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- MY PROFILE -->
+
+        <div class="col-lg-4 col-md-6">
+
+            <div class="dashboard-card">
+
+                <div class="card-icon icon-purple">
+                    <i class="bi bi-person-badge"></i>
+                </div>
+
+                <h4 class="card-heading">
+                    My Profile
+                </h4>
+
+                <p class="card-description">
+                    View your personal information
+                    and manage your student account.
+                </p>
+
+                <a href="{{ url_for('main.student_profile') }}"
+                   class="card-action action-purple">
+
+                    View Profile
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- CAMPUS NOTICES -->
+
+        <div class="col-lg-4 col-md-6">
+
+            <div class="dashboard-card">
+
+                <div class="card-icon icon-orange">
+                    <i class="bi bi-megaphone-fill"></i>
+                </div>
+
+                <h4 class="card-heading">
+                    Campus Notices
+                </h4>
+
+                <p class="card-description">
+                    Stay updated with important college announcements
+                    and notices published by the administration.
+                </p>
+
+                <a href="{{ url_for('main.student_notices') }}"
+                   class="card-action action-orange">
+
+                    View Campus Notices
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- PROFILE AND HELP SECTION -->
+
+    <div class="row g-4 mt-2">
+
+        <!-- PROFILE INFORMATION -->
+
+        <div class="col-lg-7">
+
+            <div class="profile-panel">
+
+                <div class="profile-header">
+
+                    <div class="profile-avatar">
+                        <i class="bi bi-person-fill"></i>
+                    </div>
+
+                    <div>
+
+                        <h4 class="profile-name">
+                            {{ user.name }}
+                        </h4>
+
+                        <p class="profile-role">
+                            CampusCare Student Account
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="profile-detail">
+
+                    <div class="profile-detail-label">
+                        Full Name
+                    </div>
+
+                    <p class="profile-detail-value">
+                        {{ user.name }}
+                    </p>
+
+                </div>
+
+
+                <div class="profile-detail">
+
+                    <div class="profile-detail-label">
+                        Email Address
+                    </div>
+
+                    <p class="profile-detail-value">
+                        {{ user.email }}
+                    </p>
+
+                </div>
+
+
+                <div class="profile-detail">
+
+                    <div class="profile-detail-label">
+                        Account Role
+                    </div>
+
+                    <p class="profile-detail-value">
+                        {{ user.role|title }}
+                    </p>
+
+                </div>
+
+
+                <a href="{{ url_for('main.student_profile') }}"
+                   class="btn btn-outline-primary btn-sm mt-3">
+
+                    <i class="bi bi-pencil-square me-1"></i>
+                    Manage Profile
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- HELP PANEL -->
+
+        <div class="col-lg-5">
+
+            <div class="help-panel">
+
+                <div class="help-icon">
+                    <i class="bi bi-headset"></i>
+                </div>
+
+                <h4 class="help-heading">
+                    Need Assistance?
+                </h4>
+
+                <p class="help-description">
+                    Have a campus-related problem?
+                    Submit a complaint through CampusCare
+                    and keep track of its progress.
+                </p>
+
+                <a href="{{ url_for('main.new_complaint') }}"
+                   class="help-link">
+
+                    Get Started
+                    <i class="bi bi-arrow-right ms-1"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
